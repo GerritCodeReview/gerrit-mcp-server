@@ -12,6 +12,9 @@ or invalid override is reported without falling back to another file. Move an
 existing repo-local config to this location, or keep using it by setting
 `GERRIT_CONFIG_PATH`; credentials are not migrated automatically.
 
+Set `GERRIT_CONFIG_PATH` to use another location, such as
+`~/.config/gerrit_config.json`.
+
 A sample file is provided at `gerrit_mcp_server/gerrit_config.sample.json` which
 you can copy and customize.
 
