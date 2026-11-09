@@ -42,7 +42,9 @@ of the [Gerrit issue tracker](https://issues.gerritcodereview.com/).
 
 Due to spam abuse, membership in the
 [repo-discuss Google Group](https://groups.google.com/group/repo-discuss) is
-required to create issues. See the
+required to create issues and upload patches to Gerrit. See the
+[contributing guide](docs/contributing.md#join-the-repo-discuss-google-group)
+for setup instructions and the
 [announcement](https://www.gerritcodereview.com/2025-06-05-community-managers-minutes.html#reducing-spam-on-both-issue-tracker-and-gerritgooglesource)
 for more information.
 

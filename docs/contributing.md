@@ -18,6 +18,17 @@ was for a different project), you probably don't need to do it again.
 Visit <https://cla.developers.google.com/> to see your current agreements or to
 sign a new one.
 
+### Join the repo-discuss Google Group
+
+Membership in the
+[repo-discuss Google Group](https://groups.google.com/group/repo-discuss) is
+required to upload patches to Gerrit, as well as to report issues. Join using
+the same Google account you use for Gerrit and Git's authentication credentials;
+membership through a different account does not grant upload access.
+
+Without this membership, pushing changes for review can fail with HTTP 403 even
+if your credentials are valid and you have signed the CLA.
+
 ### Review our community guidelines
 
 This project follows
