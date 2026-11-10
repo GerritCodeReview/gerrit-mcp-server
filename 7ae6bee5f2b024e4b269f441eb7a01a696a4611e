@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9280417d_72c11cfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002666
+      },
+      "writtenOn": "2026-11-10T23:22:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure how we should handle features like this that depend on a newer, specific version of Gerrit. I think we want to maintain broad compatibility with different Gerrit versions, but I also think a feature like this is important to support. Ideas?",
+      "revId": "7ae6bee5f2b024e4b269f441eb7a01a696a4611e",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c5d431f_f53a83ef",
         "filename": "gerrit_mcp_server/main.py",
         "patchSetId": 1
