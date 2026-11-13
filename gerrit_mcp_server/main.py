@@ -2677,6 +2677,82 @@ async def publish_drafts(
         raise e
 
 
+@mcp.tool()
+async def list_checks(
+    change_id: str,
+    revision_id: Optional[str] = None,
+    gerrit_base_url: Optional[str] = None,
+):
+    """
+    Lists the CI checks for a revision of a CL, the data behind the web
+    UI's "Checks" tab, served by the checks plugin.
+
+    Each check reports a checker name, its state (SUCCESSFUL, FAILED,
+    RUNNING, SCHEDULED, NOT_STARTED or NOT_RELEVANT) and, when the checker
+    posted one, a url to the result on the CI infrastructure, so this is
+    how to reach a failing build's log. The output opens with the combined
+    state, the same roll-up the web UI shows: FAILED if any check failed,
+    else RUNNING if any is still running or pending, else SUCCESSFUL. A
+    check that blocks submission is marked [blocking].
+
+    revision_id defaults to "current" (the latest patch set). Pass a
+    patch-set number or commit SHA to read an older revision. The host
+    must have the checks plugin installed, otherwise it answers 404.
+    """
+    config = load_gerrit_config()
+    gerrit_hosts = config.get("gerrit_hosts", [])
+    base_url = _normalize_gerrit_url(
+        _get_gerrit_base_url(gerrit_base_url), gerrit_hosts
+    )
+    revision = revision_id or "current"
+    url = f"{base_url}/changes/{change_id}/revisions/{revision}/checks?o=CHECKER"
+
+    result_json_str = await run_curl([url], base_url)
+    checks = json.loads(result_json_str)
+
+    if not checks:
+        return [
+            {
+                "type": "text",
+                "text": f"No checks reported for CL {change_id} ({revision}).",
+            }
+        ]
+
+    # Combined state, mirroring the banner the web UI shows.
+    states = [check.get("state", "NOT_STARTED") for check in checks]
+    if "FAILED" in states:
+        combined = "FAILED"
+    elif any(s in ("RUNNING", "SCHEDULED", "NOT_STARTED") for s in states):
+        combined = "RUNNING"
+    else:
+        combined = "SUCCESSFUL"
+
+    patch_set = checks[0].get("patch_set_id", revision)
+    output = (
+        f"Checks for CL {change_id}, patch set {patch_set} "
+        f"({len(checks)} checks):\n"
+    )
+    output += f"Combined state: {combined}\n\n"
+
+    for check in sorted(
+        checks, key=lambda c: c.get("checker_name") or c.get("checker_uuid", "")
+    ):
+        name = check.get("checker_name") or check.get("checker_uuid", "unknown")
+        required = check.get("submit_impact", {}).get("required")
+        blocking = " [blocking]" if required else ""
+        output += f"- {name}: {check.get('state', 'NOT_STARTED')}{blocking}\n"
+        if check.get("url"):
+            output += f"    url: {check['url']}\n"
+        if check.get("started") and check.get("finished"):
+            output += f"    ran: {check['started']} -> {check['finished']}\n"
+        elif check.get("started"):
+            output += f"    started: {check['started']}\n"
+        if check.get("message"):
+            output += f"    message: {check['message'].splitlines()[0]}\n"
+
+    return [{"type": "text", "text": output}]
+
+
 def main():
     """Entry point for uvx/pip-installed deployments. Runs in stdio transport."""
     cli_main(["gerrit-mcp-server", "stdio"])
