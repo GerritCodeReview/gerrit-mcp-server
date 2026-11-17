@@ -16,6 +16,23 @@
       "message": "Thank you @nasser.grainawi@oss.qualcomm.com and @yevhenii.yatchenko@gmail.com for the review, addressed the comments!",
       "revId": "e2da5539afba47e94c98d1b2fe423d94f066164f",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25643eef_9c76b446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4617916
+      },
+      "writtenOn": "2026-11-17T00:18:04Z",
+      "side": 1,
+      "message": "just a gentle reminder for the review, thanks!",
+      "revId": "e2da5539afba47e94c98d1b2fe423d94f066164f",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
