@@ -16,6 +16,24 @@
       "message": "Plugins should use the extensions mechanism instead of adding to the tools in `main.py`.",
       "revId": "cac60ec82f16559ecc066fc2b0205aa29b320003",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6da6310_2258d3b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002666
+      },
+      "writtenOn": "2026-11-17T06:26:09Z",
+      "side": 1,
+      "message": "To clarify, you can still do that in this change, just create a new dir for the plugin like we have for task, code-owners, etc.",
+      "parentUuid": "869c8c9e_99e24ed0",
+      "revId": "cac60ec82f16559ecc066fc2b0205aa29b320003",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ],
   "submitRequirementResults": [
