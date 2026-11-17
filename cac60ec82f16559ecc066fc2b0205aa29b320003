@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869c8c9e_99e24ed0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002666
+      },
+      "writtenOn": "2026-11-17T00:40:42Z",
+      "side": 1,
+      "message": "Plugins should use the extensions mechanism instead of adding to the tools in `main.py`.",
+      "revId": "cac60ec82f16559ecc066fc2b0205aa29b320003",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    }
+  ]
+}
