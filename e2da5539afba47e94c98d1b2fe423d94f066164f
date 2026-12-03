@@ -50,6 +50,23 @@
       "message": "ping, just a gentle reminder for the review!",
       "revId": "e2da5539afba47e94c98d1b2fe423d94f066164f",
       "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4bb613_36b993af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4617916
+      },
+      "writtenOn": "2026-12-03T02:52:39Z",
+      "side": 1,
+      "message": "Hi @nasser.grainawi@oss.qualcomm.com @yevhenii.yatchenko@gmail.com,\n\nJust wanted to circle back on the review for this change and the other changes in the relation chain.",
+      "revId": "e2da5539afba47e94c98d1b2fe423d94f066164f",
+      "serverId": "173816e5-2b9a-37c3-8a2e-48639d4f1153"
     }
   ]
 }
